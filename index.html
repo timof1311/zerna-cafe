@@ -6,11 +6,13 @@
   <meta name="theme-color" content="#f6f2e9">
   <title>Зёрна — кофейня</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="qr.js" defer></script>
+  <script src="demo.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="header wrap">
-    <a class="brand" href="#home" aria-label="Зёрна, на главную"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 5C16 1 5 10 5 20c0 5 4 8 8 7 9-2 17-15 11-22Z"/><path class="bean-line" d="M22 6c-1 8-12 9-14 19"/></svg></span>зёрна<span class="brand-dot">.</span></a>
+    <a class="brand" href="#home" aria-label="На главную"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 5C16 1 5 10 5 20c0 5 4 8 8 7 9-2 17-15 11-22Z"/><path class="bean-line" d="M22 6c-1 8-12 9-14 19"/></svg></span><span class="brand-name">зёрна</span><span class="brand-dot">.</span></a>
     <nav class="nav" aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#about">О кофейне</a><a href="#visit">Контакты</a></nav>
     <button class="cart-trigger" id="openCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg>Корзина <span id="cartCount">0</span></button>
   </header>
@@ -22,16 +24,42 @@
       <a class="primary" href="#menu">Смотреть меню <span aria-hidden="true">↗</span></a></div>
       <div class="hero-note"><span class="status-dot"></span> Кофе каждый день</div>
     </section>
+    <section class="demo-strip wrap" aria-label="Инструменты демонстрации">
+      <div><span class="demo-label">DEMO STUDIO</span><strong>Попробуйте возможности</strong></div>
+      <div class="demo-actions">
+        <button data-panel="brand">Настроить бренд</button>
+        <button data-panel="barista">Заказы и аналитика</button>
+        <button data-panel="qr">QR-меню</button>
+        <button data-panel="tour">▶ Презентация</button>
+      </div>
+    </section>
+    <section class="offer wrap" id="offer">
+      <div><div class="eyebrow"><span class="line"></span> УТРЕННЕЕ КОМБО</div><h2>Капучино + круассан</h2><p>Любимая пара по специальной цене.</p></div>
+      <div class="offer-action"><span id="offerTimer" class="timer"></span><button class="primary" id="addCombo">Заказать за 399 ₽ ↗</button></div>
+    </section>
     <section id="menu" class="menu-section wrap">
       <div class="section-top"><div><div class="eyebrow"><span class="line"></span> НАШЕ МЕНЮ</div><h2>Что в чашке?</h2></div><p class="section-intro">Классика, авторские напитки<br>и что-нибудь к кофе.</p></div>
       <div class="filters" aria-label="Категории меню"><button class="active" data-filter="all" aria-pressed="true">Всё меню</button><button data-filter="coffee" aria-pressed="false">Кофе</button><button data-filter="other" aria-pressed="false">Другие напитки</button><button data-filter="food" aria-pressed="false">Выпечка</button></div>
       <div class="products" id="products"></div>
     </section>
     <section id="about" class="about wrap"><div class="about-image" role="img" aria-label="Интерьер кофейни"></div><div class="about-copy"><div class="eyebrow"><span class="line"></span> О КОФЕЙНЕ</div><h2>Место для паузы.</h2><p>«Зёрна» — маленькая городская кофейня для неспешных утренних встреч и коротких перерывов. Мы готовим кофе из свежих зёрен и каждый день привозим выпечку.</p><a class="text-link" href="#visit">Как нас найти <span>↗</span></a></div></section>
+    <section class="loyalty wrap" id="loyalty"><div><div class="eyebrow"><span class="line"></span> КАРТА ГОСТЯ</div><h2>Шестой кофе в подарок.</h2><p>За каждый оплаченный кофе получайте отметку. В демо можно поставить штамп вручную.</p></div><div class="stamp-card"><div class="stamps" id="stamps"></div><div class="stamp-footer"><span id="stampText"></span><button id="addStamp">+ Штамп</button></div></div></section>
     <section id="visit" class="visit wrap"><div><div class="eyebrow"><span class="line"></span> КОНТАКТЫ</div><h2>Заглядывайте.</h2></div><div class="visit-detail"><span>Адрес</span><strong>Москва, ул. Покровка, 12</strong><a href="https://yandex.ru/maps/?text=Москва%2C%20улица%20Покровка%2C%2012" target="_blank" rel="noopener noreferrer">Открыть карту ↗</a></div><div class="visit-detail"><span>Часы работы</span><strong>Каждый день</strong><p>08:00 – 21:00</p></div></section>
   </main>
   <footer class="footer wrap"><a class="brand" href="#home">зёрна<span class="brand-dot">.</span></a><span>Демонстрационная кофейня</span><a href="#home">Наверх ↑</a></footer>
   <dialog id="cartDialog" class="cart-dialog"><div class="dialog-head"><h2>Ваш заказ</h2><button class="close" id="closeCart" aria-label="Закрыть корзину">×</button></div><div id="cartBody"></div></dialog>
+  <dialog id="customDialog" class="panel-dialog"><div class="dialog-head"><h2 id="customTitle"></h2><button class="close" id="closeCustom" aria-label="Закрыть настройку">×</button></div>
+    <img id="customPhoto" class="custom-photo" alt="">
+    <div class="drink-preview" aria-label="Визуальный состав напитка"><div class="preview-cup"><div id="previewLiquid"></div></div><div><strong>Ваш рецепт</strong><p id="previewRecipe"></p></div></div>
+    <form id="coffeeForm" class="checkout">
+      <label for="coffeeSize">Объём</label><select id="coffeeSize"><option value="0" data-label="Стандарт">Стандарт</option><option value="70" data-label="Большой">Большой +70 ₽</option></select>
+      <label for="coffeeMilk">Молоко</label><select id="coffeeMilk"><option value="0" data-label="По рецепту">По рецепту</option><option value="40" data-label="Овсяное молоко">Овсяное +40 ₽</option><option value="50" data-label="Миндальное молоко">Миндальное +50 ₽</option></select>
+      <label for="coffeeSyrup">Сироп</label><select id="coffeeSyrup"><option value="0" data-label="">Без сиропа</option><option value="30" data-label="Ваниль">Ваниль +30 ₽</option><option value="30" data-label="Карамель">Карамель +30 ₽</option></select>
+      <button class="submit" type="submit">В корзину · <span id="customPrice"></span></button>
+    </form>
+  </dialog>
+  <dialog id="panelDialog" class="panel-dialog"><div class="dialog-head"><h2 id="panelTitle"></h2><button class="close" id="closePanel" aria-label="Закрыть окно">×</button></div><div id="panelBody"></div></dialog>
+  <dialog id="tourDialog" class="tour-dialog"><div id="tourBody"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
