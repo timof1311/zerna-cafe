@@ -34,7 +34,7 @@ function notify(message) {
 function renderMenu() {
   products.innerHTML = menu.filter(item => filter === 'all' || item.category === filter).map(item =>
     `<article class="product">
-      <img src="assets/${item.id}.jpg" alt="${item.name}" loading="lazy">
+      <img src="${item.id}.jpg" alt="${item.name}" loading="lazy">
       <div class="product-info"><span class="product-tag">${item.label}</span>
       <h3>${item.name}</h3><p>${item.description}</p>
       <div class="product-bottom"><span class="price">${money(item.price)}</span>
